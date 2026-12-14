@@ -78,7 +78,7 @@ main{grid-template-columns:1fr}
 <div class="top"><span class="mono" aria-hidden="true">AS</span><div role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fr" aria-pressed="false">FR</button></div></div>
 <main>
 <div class="txt">
-<h1>Manny (Amir) Sharifi</h1>
+<h1>Manny  Sharifi</h1>
 <p class="line" data-fr="Étudiant en MP2I, Paris. Mathématiques, informatique et la curiosité de construire la suite.">MP2I student, Paris. Mathematics, computer science, and the curiosity to build what comes next.</p>
 <div class="links lk"></div>
 <div class="acts"><button class="more" id="mo" aria-expanded="false" aria-controls="pn" data-fr="En savoir plus">More about me</button><button class="more" id="lb" aria-expanded="false" aria-controls="lab" data-fr="Code créatif">Creative coding</button></div>
@@ -129,7 +129,7 @@ var T={en:{toadd:"to be added",mail:"Email"},fr:{toadd:"à ajouter",mail:"E‑ma
 function build(){var t=T[lang],it=[["LinkedIn",CONFIG.linkedin],["GitHub",CONFIG.github],[t.mail,CONFIG.email&&"mailto:"+CONFIG.email]];
 var h=it.map(function(i){return i[1]?'<a href="'+i[1]+'" rel="noopener">'+i[0]+'</a>':'<span class="ph">'+i[0]+' · '+t.toadd+'</span>'}).join("");document.querySelectorAll(".lk").forEach(function(e){e.innerHTML=h});if(typeof window.cap==="function")window.cap()}
 document.querySelectorAll("[data-fr]").forEach(function(e){e.dataset.en=e.innerHTML});
-var META={en:["Manny (Amir) Sharifi | Mathematics, Computer Science & Engineering","Discover the academic journey, projects, and interests of Manny (Amir) Sharifi, an MP2I student passionate about mathematics, computer science, and emerging technologies."],fr:["Manny (Amir) Sharifi | Mathématiques, informatique et ingénierie","Découvrez le parcours académique, les projets et les centres d’intérêt de Manny (Amir) Sharifi, étudiant en MP2I passionné par les mathématiques, l’informatique et les technologies émergentes."]};
+var META={en:["Manny  Sharifi | Mathematics, Computer Science & Engineering","Discover the academic journey, projects, and interests of Manny  Sharifi, an MP2I student passionate about mathematics, computer science, and emerging technologies."],fr:["Manny  Sharifi | Mathématiques, informatique et ingénierie","Découvrez le parcours académique, les projets et les centres d’intérêt de Manny  Sharifi, étudiant en MP2I passionné par les mathématiques, l’informatique et les technologies émergentes."]};
 function setLang(l){lang=l;document.documentElement.lang=l;
 document.querySelectorAll("[data-fr]").forEach(function(e){e.innerHTML=l=="fr"?e.dataset.fr:e.dataset.en});
 document.querySelectorAll("[data-l]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l==l)});
