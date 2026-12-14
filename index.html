@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manny (Amir) Sharifi | Mathematics, Computer Science &amp; Engineering</title>
-<meta name="description" content="Discover the academic journey, projects, and interests of Manny Sharifi, an MP2I student passionate about mathematics, computer science, and emerging technologies.">
+<meta name="description" content="Discover the academic journey, projects, and interests of Manny (Amir) Sharifi, an MP2I student passionate about mathematics, computer science, and emerging technologies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -60,9 +60,20 @@ h1{font-size:clamp(2.6rem,min(7vw,13vh),6.5rem);line-height:.95;font-weight:600;
 #p-ct h2{font-size:clamp(2rem,4.5vw,3.6rem)}
 @media(max-width:820px){.ps{grid-template-columns:1fr;gap:1.5rem;padding:3rem 0}.pj,.sk{grid-template-columns:1fr}.pnav{display:none}.hd .hr{margin-left:auto}}
 .bar{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}.bar button[aria-pressed=true]{color:var(--fg);text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:5px}.cap{color:var(--mut);font-size:.8rem;line-height:1.35;margin:0;max-width:34rem}.cap a{color:inherit}
+#lily{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:#000}
+:root{--bg:#000;--fg:#f5f5f7;--mut:#cfcfd6;--line:rgba(255,255,255,.22);--ac:#7d9bff;color-scheme:dark}
+.app{position:relative;z-index:1;text-shadow:0 0 14px rgba(0,0,0,.9)}
+.txt{position:relative}.txt::before{content:"";position:absolute;inset:-3rem -4rem;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+main{grid-template-columns:1fr}
+.acts{display:flex;gap:.6rem 1.75rem;flex-wrap:wrap}
+#lab .hd .hr{margin-left:auto}
+.tabs{display:flex;gap:1.25rem;margin:1.25rem 0 .75rem}.tabs button{color:var(--mut);padding:.25rem 0}.tabs button:hover{color:var(--fg)}.tabs button[aria-pressed=true]{color:var(--fg);text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:6px}
+.rd{display:inline-block;margin-top:1rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem}.rd:hover{border-color:var(--ac)}
+.cvw canvas{width:100%;max-width:46rem;height:auto;aspect-ratio:1;display:block;background:#000;border:1px solid var(--line)}
 </style>
 </head>
 <body>
+<canvas id="lily" aria-hidden="true"></canvas>
 <div class="app">
 <div class="top"><span class="mono" aria-hidden="true">AS</span><div role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fr" aria-pressed="false">FR</button></div></div>
 <main>
@@ -70,12 +81,18 @@ h1{font-size:clamp(2.6rem,min(7vw,13vh),6.5rem);line-height:.95;font-weight:600;
 <h1>Manny (Amir) Sharifi</h1>
 <p class="line" data-fr="Étudiant en MP2I, Paris. Mathématiques, informatique et la curiosité de construire la suite.">MP2I student, Paris. Mathematics, computer science, and the curiosity to build what comes next.</p>
 <div class="links lk"></div>
-<button class="more" id="mo" aria-expanded="false" aria-controls="pn" data-fr="En savoir plus">More about me</button>
+<div class="acts"><button class="more" id="mo" aria-expanded="false" aria-controls="pn" data-fr="En savoir plus">More about me</button><button class="more" id="lb" aria-expanded="false" aria-controls="lab" data-fr="Code créatif">Creative coding</button></div>
 </div>
-<div class="art"><canvas id="bl" width="1080" height="1080" role="img" aria-label="Generative artwork"></canvas>
-<div class="bar"><button data-m="0" aria-pressed="true">Full Bloom</button><button data-m="1" aria-pressed="false">DLA Moss</button><button id="nb" data-fr="Redessiner">Redraw</button></div><p class="cap" id="cap"></p></div>
 </main>
 </div>
+
+<div class="pn" id="lab" hidden role="dialog" aria-label="Creative coding">
+<div class="hd"><span class="mono">AS</span><div class="hr"><div class="lg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fr" aria-pressed="false">FR</button></div><button id="cl2" data-fr="Fermer">Close</button></div></div>
+<div class="pb"><section class="ps"><div><h2 data-fr="Code créatif">Creative coding</h2>
+<p class="m" data-fr="Des sketches d’art génératif adaptés pour le web, qui explorent comment des règles simples et du bruit produisent des formes organiques.">Generative art sketches adapted for the web, exploring how simple rules and noise produce organic forms.</p>
+<div class="tabs"><button data-m="0" aria-pressed="true">Full Bloom</button><button data-m="1" aria-pressed="false">DLA Moss</button></div>
+<p class="cap" id="cap"></p><button class="rd" id="nb" data-fr="Redessiner">Redraw</button></div>
+<div class="cvw"><canvas id="bl" width="1080" height="1080" role="img" aria-label="Generative artwork"></canvas></div></section></div></div>
 
 <div class="pn" id="pn" hidden role="dialog" aria-label="About">
 <div class="hd"><span class="mono">AS</span>
@@ -122,7 +139,7 @@ document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){s
 var s="en";try{s=localStorage.getItem("lang")||((navigator.language||"").slice(0,2)=="fr"?"fr":"en")}catch(e){}
 setLang(s=="fr"?"fr":"en");
 var pn=document.getElementById("pn"),mo=document.getElementById("mo");
-function tg(o){pn.hidden=!o;mo.setAttribute("aria-expanded",o);(o?document.getElementById("cl"):mo).focus()}
+function tg(o){window.lilyOff=o;pn.hidden=!o;mo.setAttribute("aria-expanded",o);(o?document.getElementById("cl"):mo).focus()}
 mo.onclick=function(){tg(true);pn.scrollTop=0};document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.go).scrollIntoView({behavior:"smooth"})}});document.getElementById("cl").onclick=function(){tg(false)};
 document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!pn.hidden)tg(false)});
 
@@ -164,7 +181,103 @@ function cap(){var el=document.getElementById("cap"),fr=lang=="fr";
 el.innerHTML=mode?(fr?"Poor man’s DLA Moss, de @deconbatch (2021), licence GPL-3.0, adapté pour le web. ":"Poor man’s DLA Moss, by @deconbatch (2021), GPL-3.0 license, ported to the web. ")+'<a href="https://www.deconbatch.com/2019/10/the-poor-mans-dla-diffusion-limited.html" rel="noopener">Source</a>':(fr?"Full Bloom, sketch Processing (2017), adapté pour le web.":"Full Bloom, a Processing sketch (2017), ported to the web.")}
 window.cap=cap;cap();
 document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){mode=+b.dataset.m;document.querySelectorAll("[data-m]").forEach(function(o){o.setAttribute("aria-pressed",o===b)});cap();go()}});
-document.getElementById("nb").onclick=go;go()})();
+document.getElementById("nb").onclick=go;var st=0;window.bloomStart=function(){if(!st){st=1;go()}}})();
+var lab=document.getElementById("lab"),lb=document.getElementById("lb");
+function rt(){var o=location.hash=="#creative";if(o===!lab.hidden)return;lab.hidden=!o;lb.setAttribute("aria-expanded",o);window.lilyOff=o;if(o){lab.scrollTop=0;window.bloomStart&&window.bloomStart();document.getElementById("cl2").focus()}else lb.focus()}
+lb.onclick=function(){location.hash="creative"};document.getElementById("cl2").onclick=function(){location.hash="top"};
+addEventListener("hashchange",rt);rt();
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!lab.hidden)location.hash="top"});
+</script>
+<script>
+(function(){
+var cv=document.getElementById('lily'),gl=cv.getContext('webgl',{antialias:true,alpha:false});
+if(!gl)return;
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function start(){
+const TAU=Math.PI*2;let _s=20261110;
+const rand=()=>{_s=(_s*1664525+1013904223)>>>0;return _s/4294967296},rnd=(a,b)=>a+rand()*(b-a),clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},mix3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],norm=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const LIGHT=norm([-.35,.55,.78]),PTS=[],HAIR=[],CONN=[],surf=[];
+function put(a,p,c,v,s,f){a.push(p[0],p[1],p[2],c[0],c[1],c[2],v[0],v[1],v[2],s,f)}
+function frame(c,axis){const Z=norm(axis);let X=cross([0,1,0],Z);if(Math.hypot(...X)<1e-3)X=[1,0,0];X=norm(X);const Y=cross(Z,X);
+return{pt:p=>[c[0]+X[0]*p[0]+Y[0]*p[1]+Z[0]*p[2],c[1]+X[1]*p[0]+Y[1]*p[1]+Z[1]*p[2],c[2]+X[2]*p[0]+Y[2]*p[1]+Z[2]*p[2]],dir:p=>[X[0]*p[0]+Y[0]*p[1]+Z[0]*p[2],X[1]*p[0]+Y[1]*p[1]+Z[1]*p[2],X[2]*p[0]+Y[2]*p[1]+Z[2]*p[2]]}}
+function petalSurface(o){const N=140,R=new Float32Array(N+1),Zt=new Float32Array(N+1),PH=new Float32Array(N+1);let r=.03*o.L,z=0;
+for(let i=0;i<=N;i++){const u=i/N,ph=o.phi0+o.a1*u+o.a2*u*u*u;R[i]=r;Zt[i]=z;PH[i]=ph;r+=Math.sin(ph)*o.L/N;z+=Math.cos(ph)*o.L/N}
+const ca=Math.cos(o.az),sa=Math.sin(o.az),width=u=>o.W*Math.pow(Math.sin(Math.PI*Math.pow(clamp(u,0,1),.78)),.72);
+function pos(u,v){const uc=clamp(u,0,1),f=uc*N,i=Math.min(N-1,f|0),t=f-i,rr=R[i]+(R[i+1]-R[i])*t,zz=Zt[i]+(Zt[i+1]-Zt[i])*t,ph=PH[i]+(PH[i+1]-PH[i])*t,w=width(uc),nr=-Math.cos(ph),nz=Math.sin(ph),tw=o.tw*uc,ct=Math.cos(tw),st=Math.sin(tw);
+const off=w*(-o.k*v*v+o.ruf*Math.sin(uc*o.fr+o.ph+v*1.3)*v*v*smooth(.15,.6,uc)+o.ruf*.5*Math.sin(uc*o.fr*2.3+o.ph*2-v*2)*Math.abs(v)*v*v*uc-.1*Math.exp(-(v*v)/.02));
+const sv=v*w,side=sv*ct-off*st,nA=sv*st+off*ct,rad=rr+nr*nA,zl=zz+nz*nA,tang=side+o.bend*uc*uc*o.L;return[ca*rad-sa*tang,sa*rad+ca*tang,zl]}
+function inner(u){const i=Math.round(clamp(u,0,1)*N),ph=PH[i];return[-Math.cos(ph)*ca,-Math.cos(ph)*sa,Math.sin(ph)]}
+return{pos,width,inner}}
+const C={crimson:[.82,.07,.27],pink:[.95,.33,.52],pale:[1,.86,.91],deep:[.46,.01,.14],nectar:[.9,.82,.22],backPink:[.8,.42,.55],backGreen:[.66,.7,.34],wiltY:[.88,.76,.26],wiltP:[.74,.4,.5],leafD:[.1,.26,.08],leafL:[.32,.52,.18]};
+function addPetal(fr,o,mode,nPts,nHair){const S=petalSurface(o),spots=[];
+if(mode!=='leaf')for(let i=0;i<(mode==='lily'?60:25);i++)spots.push([.07+.62*Math.pow(rand(),1.25),rnd(-.8,.8),rnd(.004,.011)*o.L]);
+for(let i=0;i<nPts;i++){const u=Math.pow(rand(),.85),v=rnd(-1,1),av=Math.abs(v),P=S.pos(u,v),e=.004,Pu=S.pos(u+e,v),Pv=S.pos(u,v+e);
+let nl=norm(cross([Pu[0]-P[0],Pu[1]-P[1],Pu[2]-P[2]],[Pv[0]-P[0],Pv[1]-P[1],Pv[2]-P[2]]));const ni=S.inner(u);if(nl[0]*ni[0]+nl[1]*ni[1]+nl[2]*ni[2]<0)nl=[-nl[0],-nl[1],-nl[2]];
+let n=fr.dir(nl);const Wp=fr.pt(P),front=n[2]>0;if(!front)n=[-n[0],-n[1],-n[2]];let c;
+if(mode==='leaf'){c=mix3(C.leafD,C.leafL,.25+.5*rand()*u);if(av<.06)c=mix3(c,C.leafL,.6)}
+else if(mode==='wilt'){c=mix3(C.wiltY,C.wiltP,smooth(.25,.9,av)*.8+.15*Math.sin(u*9+v*3));c=mix3(c,C.pale,smooth(.86,1,av)*.8)}
+else if(front){c=mix3(C.crimson,C.pink,smooth(.3,.85,av));if(av<.12&&u>.25)c=mix3(c,C.deep,.35*(1-av/.12));c=mix3(c,C.pale,Math.max(smooth(.8,1,av),smooth(.86,1,u)*.6));c=mix3(c,C.nectar,(1-smooth(.12,.5,u))*(1-smooth(.08,.3+.2*(1-u),av)))}
+else{c=mix3(C.backPink,C.backGreen,(1-smooth(0,.35,av))*.75);c=mix3(c,C.pale,smooth(.8,1,av)*.7)}
+if(mode!=='leaf'&&(front||mode==='wilt')){const w=S.width(u);for(let s=0;s<spots.length;s++){const sp=spots[s],du=(u-sp[0])*o.L,dv=(v-sp[1])*w;if(du*du*.5+dv*dv<sp[2]*sp[2]){c=mix3(c,C.deep,mode==='lily'?.9:.5);break}}}
+const diff=Math.max(0,n[0]*LIGHT[0]+n[1]*LIGHT[1]+n[2]*LIGHT[2]);let sh=(.36+.8*diff)*(.55+.45*smooth(0,.3,u))*(.84+.3*rand());if(rand()<.04)sh*=1.5;
+put(PTS,Wp,[Math.min(1,c[0]*sh),Math.min(1,c[1]*sh),Math.min(1,c[2]*sh)],[0,0,0],rand(),0);if(i%14===0)surf.push(Wp)}
+for(let i=0;i<nHair;i++){const u=.06+.94*Math.pow(rand(),.8),v=rand()<.5?-1:1,P=S.pos(u,v),Q=S.pos(Math.min(1.02,u+.03*rnd(-1,2)),v*1.3);
+let d=norm([Q[0]-P[0],Q[1]-P[1],Q[2]-P[2]]);d=norm([d[0]+rnd(-.45,.45),d[1]+rnd(-.45,.45),d[2]+rnd(-.45,.45)]);
+const len=o.L*rnd(.025,.075)*(rand()<.08?2.2:1)*(mode==='leaf'?.6:1),Wp=fr.pt(P),V=fr.dir(d).map(x=>x*len),
+base=mode==='leaf'?[.45,.6,.3]:mode==='wilt'?[.95,.88,.6]:[.97,.8,.86],tip=mode==='leaf'?[.7,.8,.55]:[1,.95,.96],seed=rand();put(HAIR,Wp,base,V,seed,0);put(HAIR,Wp,tip,V,seed,1)}}
+function petalOpts(L,az,inner,droop){return{L:L*rnd(.9,1.06),W:L*(inner?rnd(.2,.235):rnd(.15,.18)),az,phi0:droop?rnd(.05,.25):rnd(.7,.9),a1:droop?rnd(.3,.7):rnd(.9,1.25),a2:droop?rnd(.2,1.2):rnd(1.2,2.3),tw:rnd(-1,1),bend:rnd(-.18,.18),k:rnd(.22,.4),ruf:rnd(.16,.3),fr:rnd(16,26),ph:rnd(0,TAU)}}
+function addStamens(fr,L){const base=rnd(0,TAU);
+for(let i=0;i<7;i++){const pist=i===6,a=pist?rnd(0,TAU):base+i*TAU/6+rnd(-.25,.25),len=L*(pist?.78:rnd(.55,.68)),spread=pist?.12:rnd(.28,.42),ca=Math.cos(a),sa=Math.sin(a);
+const at=t=>{const r=spread*len*t*t,z=len*t*(1-.15*t);return[ca*r,sa*r,z]};
+for(let k=0;k<200;k++){const t=rand(),p=at(t),j=.007*L,c=pist?[.72,.8,.42]:mix3([.8,.86,.36],[.97,.8,.2],t),s=rnd(.7,1.15);put(PTS,fr.pt([p[0]+rnd(-j,j),p[1]+rnd(-j,j),p[2]+rnd(-j,j)]),c.map(x=>Math.min(1,x*s)),[0,0,0],rand(),0)}
+const tip=at(1),t0=at(.96),ax=norm([tip[0]-t0[0],tip[1]-t0[1],tip[2]-t0[2]]),side=norm(cross(ax,[ca,sa,.3]));
+for(let k=0;k<(pist?60:150);k++){const s=rnd(-1,1),th=rnd(0,TAU),rr=(pist?.022:.02)*L*Math.sqrt(1-s*s),along=pist?ax:side,o2=cross(along,pist?side:ax),hl=(pist?.02:.075)*L;
+const p=[0,1,2].map(q=>tip[q]+along[q]*s*hl+(o2[q]*Math.cos(th)+(pist?side[q]:ax[q])*Math.sin(th))*rr),c=pist?[.45,.5,.22]:mix3([.55,.2,.05],[.9,.5,.15],rand());put(PTS,fr.pt(p),c,[0,0,0],rand(),0)}}}
+function addLily(c,axis,L,o={}){const fr=frame(c,axis),base=rnd(0,TAU),droop=!!o.wilt,n=o.n||6000;
+for(let k=0;k<2;k++)for(let i=0;i<3;i++){const az=base+i*TAU/3+(k?TAU/6:0)+rnd(-.12,.12);addPetal(fr,petalOpts(L,az,k===1,droop),droop?'wilt':'lily',k?n:n*.8|0,droop?200:300)}
+if(!droop)addStamens(fr,L)}
+function addLeaf(o,axis,az,L){addPetal(frame(o,axis),{L,W:L*.13,az,phi0:rnd(.9,1.3),a1:rnd(.2,.6),a2:rnd(0,.5),tw:rnd(-.5,.5),bend:rnd(-.1,.1),k:.5,ruf:.05,fr:9,ph:rnd(0,TAU)},'leaf',2500,80)}
+function addBud(c,axis,L){const fr=frame(c,axis);
+for(let i=0;i<3500;i++){const s=rand(),th=rnd(0,TAU),rib=Math.cos(3*th),rad=.17*L*Math.pow(Math.sin(Math.PI*Math.pow(s,.72)),.8)*(1+.1*rib),p=fr.pt([rad*Math.cos(th),rad*Math.sin(th),s*L]);
+let n=fr.dir(norm([Math.cos(th),Math.sin(th),.25-s*.5]));if(n[2]<0)n=n.map(x=>-x);let col=mix3([.28,.46,.14],[.88,.84,.3],smooth(.05,.55,s));if(rib<-.75)col=mix3(col,[.3,.4,.1],.6);
+const sh=(.3+.8*Math.max(0,n[0]*LIGHT[0]+n[1]*LIGHT[1]+n[2]*LIGHT[2]))*rnd(.85,1.15);put(PTS,p,col.map(x=>Math.min(1,x*sh)),[0,0,0],rand(),0);if(i%14===0)surf.push(p);
+if(i%22===0){const d=fr.dir(norm([Math.cos(th)+rnd(-.4,.4),Math.sin(th)+rnd(-.4,.4),rnd(-.3,.5)])).map(x=>x*L*rnd(.02,.05)),seed=rand();put(HAIR,p,[.9,.88,.5],d,seed,0);put(HAIR,p,[1,1,.85],d,seed,1)}}}
+function addStem(a,ctrl,b,rad){for(let i=0;i<1500;i++){const t=rand(),m=1-t,th=rnd(0,TAU),c=[0,1,2].map(q=>m*m*a[q]+2*m*t*ctrl[q]+t*t*b[q]),n=[Math.cos(th),0,Math.sin(th)],p=[c[0]+n[0]*rad,c[1],c[2]+n[2]*rad],sh=(.25+.75*Math.max(0,n[0]*LIGHT[0]+Math.abs(n[2])*LIGHT[2]))*rnd(.8,1.15);put(PTS,p,[.22*sh,.42*sh,.13*sh],[0,0,0],rand(),0);if(i%40===0)surf.push(p)}}
+const root=[.12,-2.5,-.35],F=[{c:[-.52,.8,0],a:[-.72,.28,.63],L:1.15},{c:[.52,.18,.28],a:[.3,.02,.95],L:1.2},{c:[-.6,-.85,.12],a:[-.42,-.5,.75],L:1.18}],wilt={c:[.78,-.8,-.1],a:[.22,-.95,.2],L:.95},bud={c:[.34,1.2,-.3],a:[.25,.95,.15],L:.72};
+for(const f of [...F,wilt,bud]){const ax=norm(f.a);addStem(f.c,[f.c[0]-ax[0]*.7,f.c[1]-ax[1]*.7-.3,f.c[2]-ax[2]*.7],root,.032)}
+addLeaf([.05,.75,-.3],[.2,.9,.3],.3,.9);addLeaf([.1,-.2,-.3],[-.1,.9,.3],2.6,.85);addLeaf([.2,-.5,-.35],[.5,.7,.3],0,.95);addLeaf([.1,-1.4,-.3],[-.5,.6,.4],3.3,.8);addLeaf([.55,.9,-.4],[.6,.6,.2],.4,.7);
+addBud(bud.c,bud.a,bud.L);addLily(wilt.c,wilt.a,wilt.L,{wilt:true,n:3000});for(const f of F)addLily(f.c,f.a,f.L);
+const bins=new Map(),bh=.022;surf.forEach((p,i)=>{const k=Math.floor(p[1]/bh);if(!bins.has(k))bins.set(k,[]);bins.get(k).push(i)});
+let made=0,guard=0;while(made<2500&&guard++<100000){const a=surf[rand()*surf.length|0],row=bins.get(Math.floor(a[1]/bh)+(rand()*3|0)-1);if(!row)continue;const b=surf[row[rand()*row.length|0]],dx=Math.abs(a[0]-b[0]);if(dx<.25||dx>1.3)continue;
+const z=Math.min(a[2],b[2])-rnd(.2,.5),g=rnd(.3,.9),col=[g,g*.95,g*.93];put(CONN,[a[0],a[1],z],col,[0,0,0],rand(),0);put(CONN,[b[0],b[1],z],col,[0,0,0],rand(),0);made++}
+const VS=`attribute vec3 aPos,aCol,aVec;attribute vec2 aSF;uniform mat3 uR;uniform float uT,uF,uAsp,uPs,uAlpha,uBias,uHair;varying vec4 vC;
+vec3 flow(vec3 p,float t){return vec3(sin(p.y*1.9+t*.55)+.6*sin(p.z*3.1+p.x*1.3+t*.37),sin(p.x*2.2+t*.47+1.7)+.6*sin(p.z*2.7-t*.41+p.y*.9),sin(p.x*2.9+p.y*1.1+t*.43)+.6*sin(p.y*2.5-t*.52));}
+void main(){float s=aSF.x,tip=aSF.y;vec3 p=aPos;p+=.045*flow(p,uT);p+=.012*flow(p*3.7+4.,uT*1.9);p+=.0035*vec3(sin(uT*2.3+s*90.),cos(uT*2.9+s*70.),sin(uT*1.7+s*50.));
+vec3 hv=aVec*uHair*(.7+.5*sin(uT*1.4+s*40.));hv+=length(aVec)*.4*vec3(sin(uT*2.1+s*61.),cos(uT*1.7+s*47.),sin(uT*1.3+s*29.));p+=tip*hv;vec3 q=uR*p;float w=6.-q.z;
+gl_Position=vec4(q.x*uF/uAsp,(q.y+.22)*uF,(-q.z*.15-uBias)*w,w);gl_PointSize=uPs*6./w;vC=vec4(aCol,uAlpha*(1.-.45*tip));}`;
+const FS='precision mediump float;varying vec4 vC;void main(){gl_FragColor=vC;}';
+function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s}
+const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;gl.useProgram(prog);
+const loc={},U={};for(const n of['aPos','aCol','aVec','aSF'])loc[n]=gl.getAttribLocation(prog,n);for(const n of['uR','uT','uF','uAsp','uPs','uAlpha','uBias','uHair'])U[n]=gl.getUniformLocation(prog,n);
+function buf(a){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{b,n:a.length/11}}
+const B={pts:buf(PTS),hair:buf(HAIR),conn:buf(CONN)};
+function bind(o){gl.bindBuffer(gl.ARRAY_BUFFER,o.b);[['aPos',3,0],['aCol',3,12],['aVec',3,24],['aSF',2,36]].forEach(a=>{gl.enableVertexAttribArray(loc[a[0]]);gl.vertexAttribPointer(loc[a[0]],a[1],gl.FLOAT,false,44,a[2])})}
+let Wd,Ht;function resize(){const d=Math.min(devicePixelRatio||1,1.5);Wd=innerWidth;Ht=innerHeight;cv.width=Wd*d;cv.height=Ht*d;gl.viewport(0,0,cv.width,cv.height)}
+addEventListener('resize',resize);resize();
+const mouse={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{mouse.tx=e.clientX/Wd*2-1;mouse.ty=e.clientY/Ht*2-1});
+let t=0,last=performance.now();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(window.lilyOff||document.hidden)return;if(!RM)t+=dt;
+mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;
+const ay=Math.sin(t*.23)*.1+mouse.x*.28,ax=Math.sin(t*.17+1)*.04+mouse.y*.16,cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax),asp=cv.width/cv.height;
+gl.depthMask(true);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+gl.uniformMatrix3fv(U.uR,false,[cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy]);gl.uniform1f(U.uT,t);gl.uniform1f(U.uAsp,asp);gl.uniform1f(U.uF,Math.min(3,6*asp/1.8));
+gl.uniform1f(U.uPs,Math.max(2.4,Math.min(cv.height,cv.width*1.2)/900*4));gl.uniform1f(U.uHair,1+.45*Math.sin(t*.55));
+gl.disable(gl.BLEND);gl.uniform1f(U.uAlpha,1);gl.uniform1f(U.uBias,0);bind(B.pts);gl.drawArrays(gl.POINTS,0,B.pts.n);
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+gl.uniform1f(U.uAlpha,.2);bind(B.conn);gl.drawArrays(gl.LINES,0,B.conn.n);gl.uniform1f(U.uAlpha,.7);gl.uniform1f(U.uBias,.004);bind(B.hair);gl.drawArrays(gl.LINES,0,B.hair.n)}
+requestAnimationFrame(loop)}
+setTimeout(start,60)})();
 </script>
 </body>
 </html>
